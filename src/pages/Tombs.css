@@ -185,6 +185,29 @@
   line-height: 1.6;
 }
 
+.tomb-card-course-btn {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(140, 120, 81, 0.35);
+  color: var(--color-navy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.tomb-card-course-btn:hover {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+}
+
 /* Tab 3: Regional Cards */
 .regional-grid {
   display: grid;
@@ -352,5 +375,86 @@
   
   .tomb-image img {
     height: 300px;
+  }
+}
+
+/* Tomb Interactive Course Panel */
+.tomb-course-section-wrap {
+  margin-top: 20px;
+  padding-top: 50px;
+  border-top: 1px solid var(--color-ivory-dark);
+}
+
+.tomb-course-panel {
+  background-color: var(--color-white);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 12px 35px rgba(27, 38, 59, 0.06);
+  border: 1px solid rgba(140, 120, 81, 0.14);
+}
+
+.tomb-course-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tomb-course-chip {
+  background-color: var(--color-ivory);
+  border: 1px solid #e4dccd;
+  color: var(--color-navy);
+  padding: 10px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.tomb-course-chip:hover {
+  border-color: var(--color-accent);
+  background-color: #f9f3e7;
+}
+
+.tomb-course-chip.active {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+  box-shadow: 0 6px 16px rgba(27, 38, 59, 0.2);
+}
+
+.tomb-course-chip-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.tomb-course-chip-sub {
+  font-size: 0.76rem;
+  opacity: 0.78;
+}
+
+.tomb-course-summary {
+  font-size: 0.96rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  background-color: var(--color-ivory);
+  border-radius: 10px;
+  border-left: 4px solid var(--color-accent);
+}
+
+@media (max-width: 600px) {
+  .tomb-course-panel {
+    padding: 18px;
+  }
+
+  .tomb-course-chip {
+    flex: 1 1 calc(50% - 10px);
+    padding: 9px 12px;
   }
 }

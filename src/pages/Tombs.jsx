@@ -1,33 +1,40 @@
 import { useState } from 'react';
+import { tombsCoursesData } from '../data/tombsCourses';
+import CourseExplorer from '../components/CourseExplorer';
 import './Tombs.css';
 
 const representativeTombs = [
   {
     name: '동구릉',
+    courseId: 'donggureung',
     location: '경기도 구리시',
     desc: "조선을 건국한 태조 이성계의 '건원릉'을 포함해 무려 9개의 능이 모여 있는 가장 큰 규모의 왕릉군입니다.",
     tag: '최대 규모 왕릉군'
   },
   {
     name: '영릉',
+    courseId: 'yeongneung',
     location: '경기도 여주시',
     desc: '조선 최고의 성군으로 꼽히는 세종대왕과 소헌왕후가 잠들어 있는 곳입니다. 최초의 합장릉 형식을 취하고 있습니다.',
     tag: '세종대왕 & 소헌왕후'
   },
   {
     name: '선정릉',
+    courseId: 'seonjeongneung',
     location: '서울시 강남구',
     desc: "성종과 정현왕후의 '선릉', 그리고 중종의 '정릉'이 함께 있습니다. 빌딩 숲이 우거진 서울 강남 한복판에 자리 잡고 있어 도심 속 특별한 휴식처가 되어줍니다.",
     tag: '도심 속 특별한 휴식처'
   },
   {
     name: '서오릉',
+    courseId: 'seooreung',
     location: '경기도 고양시',
-    desc: '5개의 능이 모여 있는 곳으로, 숙종 and 인현왕후, 장희빈(대빈묘) 등 널리 알려진 조선 후기의 흥미로운 역사적 인물들이 잠들어 있습니다.',
+    desc: '5개의 능이 모여 있는 곳으로, 숙종과 인현왕후, 장희빈(대빈묘) 등 널리 알려진 조선 후기의 흥미로운 역사적 인물들이 잠들어 있습니다.',
     tag: '숙종 & 장희빈의 이야기'
   },
   {
     name: '융건릉',
+    courseId: 'yunggeolleung',
     location: '경기도 화성시',
     desc: "비운의 왕세자인 사도세자(장조)와 혜경궁 홍씨의 '융릉', 그리고 효심 깊은 정조대왕과 효의왕후의 '건릉'이 나란히 자리하고 있습니다. 숲길이 유난히 아름답기로 유명합니다.",
     tag: '사도세자 & 정조대왕'
@@ -98,6 +105,41 @@ const tombShapes = [
 
 const Tombs = () => {
   const [activeTab, setActiveTab] = useState('overview');
+  const [selectedCourseId, setSelectedCourseId] = useState(tombsCoursesData[0].id);
+
+  const selectedCourse =
+    tombsCoursesData.find((c) => c.id === selectedCourseId) || tombsCoursesData[0];
+
+  const renderCourseSection = () => (
+    <div className="tomb-course-panel fade-in">
+      <div className="tomb-course-selector">
+        {tombsCoursesData.map((course) => (
+          <button
+            key={course.id}
+            type="button"
+            className={`tomb-course-chip ${selectedCourseId === course.id ? 'active' : ''}`}
+            onClick={() => setSelectedCourseId(course.id)}
+          >
+            <span className="tomb-course-chip-name">{course.name}</span>
+            <span className="tomb-course-chip-sub">{course.totalDuration}</span>
+          </button>
+        ))}
+      </div>
+
+      <p className="tomb-course-summary">{selectedCourse.summary}</p>
+
+      <CourseExplorer
+        variant="standard"
+        title={`${selectedCourse.name} 추천 관람 코스`}
+        subtitle={`${selectedCourse.subtitle} · 번호를 눌러 상세 해설과 사진을 확인해 보세요`}
+        steps={selectedCourse.steps}
+        fallbackImage={selectedCourse.fallbackImage}
+        totalDuration={selectedCourse.totalDuration}
+        courseKey={`tomb-${selectedCourse.id}`}
+        defaultOpen={true}
+      />
+    </div>
+  );
 
   return (
     <section className="section" style={{ backgroundColor: 'var(--color-ivory)' }}>
@@ -107,25 +149,31 @@ const Tombs = () => {
 
         {/* Tab Navigation */}
         <div className="tomb-tabs">
-          <button 
+          <button
             className={`tomb-tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
             onClick={() => setActiveTab('overview')}
           >
             기본 소개
           </button>
-          <button 
+          <button
+            className={`tomb-tab-btn ${activeTab === 'courses' ? 'active' : ''}`}
+            onClick={() => setActiveTab('courses')}
+          >
+            추천 관람 코스
+          </button>
+          <button
             className={`tomb-tab-btn ${activeTab === 'representative' ? 'active' : ''}`}
             onClick={() => setActiveTab('representative')}
           >
             대표 왕릉 5선
           </button>
-          <button 
+          <button
             className={`tomb-tab-btn ${activeTab === 'regional' ? 'active' : ''}`}
             onClick={() => setActiveTab('regional')}
           >
             지역별 대표 왕릉
           </button>
-          <button 
+          <button
             className={`tomb-tab-btn ${activeTab === 'shapes' ? 'active' : ''}`}
             onClick={() => setActiveTab('shapes')}
           >
@@ -133,7 +181,7 @@ const Tombs = () => {
           </button>
         </div>
 
-        {/* Tab 1: Overview */}
+        {/* Tab 1: Overview + Embedded Interactive Course */}
         {activeTab === 'overview' && (
           <div className="tombs-section fade-in">
             <div className="tomb-block">
@@ -148,7 +196,7 @@ const Tombs = () => {
                 </p>
               </div>
             </div>
-            
+
             <div className="tomb-block">
               <div className="tomb-image">
                 <img src="/jongmyo_shrine_banner.jpg" alt="종묘" />
@@ -162,10 +210,30 @@ const Tombs = () => {
                 </p>
               </div>
             </div>
+
+            {/* Interactive Recommended Course right on Overview */}
+            <div className="tomb-course-section-wrap">
+              <div className="section-intro">
+                <h3>🗺️ 왕릉 & 종묘 추천 관람 코스</h3>
+                <p>원하는 코스를 고른 뒤 번호를 누르면 각 지점의 상세 해설과 현장 사진을 함께 감상할 수 있습니다.</p>
+              </div>
+              {renderCourseSection()}
+            </div>
           </div>
         )}
 
-        {/* Tab 2: Representative Tombs */}
+        {/* Tab 2: Dedicated Courses Tab */}
+        {activeTab === 'courses' && (
+          <div className="fade-in">
+            <div className="section-intro">
+              <h3>🗺️ 왕릉 & 종묘 추천 관람 코스</h3>
+              <p>종묘와 조선왕릉의 핵심 동선을 번호별로 따라가며 상세 해설, 핵심 포인트, 현장 사진을 확인해 보세요.</p>
+            </div>
+            {renderCourseSection()}
+          </div>
+        )}
+
+        {/* Tab 3: Representative Tombs */}
         {activeTab === 'representative' && (
           <div className="representative-section fade-in">
             <div className="section-intro">
@@ -182,6 +250,19 @@ const Tombs = () => {
                   </div>
                   <div className="tomb-card-body">
                     <p className="tomb-card-desc">{tomb.desc}</p>
+                    {tomb.courseId && (
+                      <button
+                        type="button"
+                        className="tomb-card-course-btn"
+                        onClick={() => {
+                          setSelectedCourseId(tomb.courseId);
+                          setActiveTab('courses');
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                      >
+                        🗺️ 추천 관람 코스 보기 →
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}
@@ -189,7 +270,7 @@ const Tombs = () => {
           </div>
         )}
 
-        {/* Tab 3: Regional Tombs */}
+        {/* Tab 4: Regional Tombs */}
         {activeTab === 'regional' && (
           <div className="regional-section fade-in">
             <div className="section-intro">
@@ -214,7 +295,7 @@ const Tombs = () => {
           </div>
         )}
 
-        {/* Tab 4: Shapes of Tombs */}
+        {/* Tab 5: Shapes of Tombs */}
         {activeTab === 'shapes' && (
           <div className="shapes-section fade-in">
             <div className="section-intro">

@@ -8,6 +8,8 @@ import Museums from './pages/Museums';
 import Alleyways from './pages/Alleyways';
 import Booking from './pages/Booking';
 import Reviews from './pages/Reviews';
+import Admin from './pages/Admin';
+import Inquiry from './pages/Inquiry';
 
 function App() {
   return (
@@ -21,6 +23,8 @@ function App() {
           <Route path="/alleyways" element={<Alleyways />} />
           <Route path="/booking" element={<Booking />} />
           <Route path="/reviews" element={<Reviews />} />
+          <Route path="/inquiry" element={<Inquiry />} />
+          <Route path="/admin" element={<Admin />} />
         </Routes>
       </Layout>
     </Router>

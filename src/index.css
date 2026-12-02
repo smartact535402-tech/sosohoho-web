@@ -67,7 +67,7 @@ img {
 
 .section-title {
   text-align: center;
-  font-size: 2.5rem;
+  font-size: 2.1rem;
   margin-bottom: 1rem;
   color: var(--color-navy);
 }
@@ -132,6 +132,6 @@ img {
     padding: 60px 0;
   }
   .section-title {
-    font-size: 2rem;
+    font-size: 1.7rem;
   }
 }

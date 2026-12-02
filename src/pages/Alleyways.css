@@ -1,28 +1,39 @@
 .magazine-layout {
   display: flex;
   flex-direction: column;
-  gap: 80px;
+  gap: 90px;
+}
+
+.alleyway-story {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 
 .magazine-article {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 7fr 5fr;
   gap: 50px;
   align-items: center;
 }
 
-.magazine-article:nth-child(even) {
+.magazine-article.is-reversed {
   grid-template-columns: 5fr 7fr;
 }
 
-.magazine-article:nth-child(odd) {
-  grid-template-columns: 7fr 5fr;
+.magazine-article.is-reversed .magazine-img-wrapper {
+  order: 2;
+}
+
+.magazine-article.is-reversed .magazine-content {
+  order: 1;
 }
 
 .magazine-img-wrapper {
   position: relative;
-  border-radius: 4px;
+  border-radius: 10px;
   overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
 }
 
 /* Film camera effect styling */
@@ -36,13 +47,13 @@
 
 .magazine-img-wrapper img {
   width: 100%;
-  height: 500px;
+  height: 460px;
   object-fit: cover;
-  filter: contrast(1.1) sepia(0.2) hue-rotate(-10deg);
+  filter: contrast(1.08) sepia(0.15) hue-rotate(-8deg);
 }
 
 .magazine-content {
-  padding: 0 20px;
+  padding: 0 12px;
 }
 
 .article-category {
@@ -51,65 +62,77 @@
   color: var(--color-accent);
   text-transform: uppercase;
   letter-spacing: 2px;
-  margin-bottom: 15px;
+  margin-bottom: 14px;
 }
 
 .article-title {
-  font-size: 2.5rem;
+  font-size: 2.35rem;
   color: var(--color-navy);
-  margin-bottom: 25px;
-  line-height: 1.2;
+  margin-bottom: 22px;
+  line-height: 1.25;
 }
 
 .article-text {
-  font-size: 1.05rem;
+  font-size: 1.03rem;
   color: var(--color-text-main);
   line-height: 1.8;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
-.course-box {
+.course-summary-pill {
   background-color: var(--color-ivory-dark);
-  padding: 25px;
+  padding: 18px 22px;
   border-left: 4px solid var(--color-accent);
-  margin-top: 20px;
+  border-radius: 4px 10px 10px 4px;
 }
 
-.course-title {
-  font-size: 1.1rem;
+.course-summary-pill span {
+  display: block;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--color-navy);
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
-.course-path {
-  font-size: 0.95rem;
+.course-summary-pill p {
+  font-size: 0.92rem;
   color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.alleyway-course-card {
+  background-color: var(--color-white);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 12px 35px rgba(27, 38, 59, 0.06);
+  border: 1px solid rgba(140, 120, 81, 0.16);
 }
 
 @media (max-width: 900px) {
-  .magazine-article, 
-  .magazine-article:nth-child(even), 
-  .magazine-article:nth-child(odd) {
+  .magazine-article,
+  .magazine-article.is-reversed {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 28px;
   }
-  
-  .magazine-article:nth-child(even) .magazine-img-wrapper,
-  .magazine-article:nth-child(odd) .magazine-img-wrapper {
+
+  .magazine-article.is-reversed .magazine-img-wrapper {
     order: 1;
   }
-  
-  .magazine-article:nth-child(even) .magazine-content,
-  .magazine-article:nth-child(odd) .magazine-content {
+
+  .magazine-article.is-reversed .magazine-content {
     order: 2;
   }
-  
+
   .magazine-img-wrapper img {
-    height: 350px;
+    height: 320px;
   }
-  
+
   .article-title {
-    font-size: 2rem;
+    font-size: 1.9rem;
+  }
+
+  .alleyway-course-card {
+    padding: 20px;
   }
 }

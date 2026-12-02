@@ -19,6 +19,7 @@ const Footer = () => {
           <Link to="/tombs-shrine">왕릉 & 종묘</Link>
           <Link to="/museums">박물관 안내</Link>
           <Link to="/alleyways">소소한 골목길</Link>
+          <Link to="/inquiry">문의하기</Link>
         </div>
         <div className="footer-bottom">
           &copy; {new Date().getFullYear()} sosohoho. All rights reserved.

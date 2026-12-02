@@ -56,6 +56,16 @@ const Navbar = () => {
               여행 후기
             </Link>
           </li>
+          <li className="nav-item">
+            <Link to="/inquiry" className={`nav-links ${location.pathname === '/inquiry' ? 'active' : ''}`} onClick={closeMobileMenu}>
+              문의하기
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link to="/admin" className={`nav-links ${location.pathname === '/admin' ? 'active' : ''}`} onClick={closeMobileMenu} style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>
+              관리자
+            </Link>
+          </li>
         </ul>
       </div>
     </nav>
